@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeevitha S | AI & Data Science Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --maroon: #461918;
+      --maroon-dark: #250b0a;
+      --cream: #f4efea;
+      --cream-card: #faf7f4;
+      --accent-red: #7a211f;
+      --text-dark: #2b1110;
+      --text-muted: #5e3c3b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--maroon);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* --- TOP NAVIGATION BAR --- */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .top-bar > * {
+      pointer-events: auto;
+    }
+
+    .brand-pill, .nav-pill {
+      background-color: var(--cream);
+      color: var(--maroon);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-right-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill a {
+      text-decoration: none;
+      color: var(--maroon);
+      font-weight: 700;
+      position: relative;
+      padding: 2px 4px;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-pill a:hover,
+    .nav-pill a.active {
+      color: var(--accent-red);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .nav-divider {
+      color: #c5b4b3;
+      font-weight: 400;
+    }
+
+    .year-badge {
+      background-color: rgba(37, 11, 10, 0.85);
+      border: 1px solid rgba(244, 239, 234, 0.4);
+      color: var(--cream);
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* --- SLIDE 1: SPLIT-SCREEN HERO PAGE --- */
+    .hero-split {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    .hero-left-panel {
+      background-color: var(--maroon);
+      position: relative;
+      padding: 100px 40px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .collage-grid {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .photo-box {
+      position: absolute;
+      background-color: #2f0f0e;
+      border: 1px solid rgba(244, 239, 234, 0.18);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-box:hover {
+      transform: scale(1.04);
+      z-index: 4;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .box-1 { width: 155px; height: 155px; top: 2%; left: 14%; }
+    .box-2 { width: 155px; height: 155px; top: 9%; right: 6%; }
+    .box-3 { width: 145px; height: 145px; top: 38%; left: 2%; }
+    .box-4 { width: 165px; height: 155px; bottom: 8%; left: 14%; }
+    .box-5 { width: 150px; height: 150px; bottom: 5%; right: 8%; }
+
+    .hero-right-panel {
+      position: relative;
+      background-color: #140d0c;
+      background-image: linear-gradient(to right, rgba(20, 13, 12, 0.65), rgba(20, 13, 12, 0.35)), url('bg-right.jpg');
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      color: var(--accent-red);
+      opacity: 0.88;
+      user-select: none;
+      pointer-events: none;
+      animation: floatStar 6s ease-in-out infinite;
+    }
+
+    .star-1 { font-size: 6.5rem; top: 4%; left: 8%; }
+    .star-2 { font-size: 3rem; top: 15%; left: 32%; animation-delay: 1s; }
+    .star-3 { font-size: 4rem; top: 27%; left: 16%; animation-delay: 2s; }
+    .star-4 { font-size: 3.5rem; top: 58%; left: 11%; animation-delay: 1.5s; }
+    .star-5 { font-size: 6.5rem; bottom: 12%; left: 18%; animation-delay: 0.5s; }
+    .star-6 { font-size: 5.5rem; bottom: 22%; right: 24%; animation-delay: 2.5s; }
+    .star-7 { font-size: 3rem; top: 52%; right: 26%; animation-delay: 1.2s; }
+
+    @keyframes floatStar {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(4deg); }
+    }
+
+    .hero-center-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%);
+      z-index: 10;
+      text-align: center;
+      width: 92%;
+      max-width: 960px;
+      pointer-events: none;
+    }
+
+    .hero-center-overlay > * {
+      pointer-events: auto;
+    }
+
+    .hero-script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(3.4rem, 7vw, 6.2rem);
+      color: #ffffff;
+      font-weight: 400;
+      line-height: 1.05;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
+      margin-bottom: 6px;
+    }
+
+    .hero-main-role {
+      font-size: clamp(1.3rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--cream);
+      text-transform: uppercase;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+      margin-bottom: 10px;
+    }
+
+    .hero-college-line {
+      font-size: clamp(0.9rem, 1.3vw, 1.05rem);
+      color: #f4efea;
+      background: rgba(37, 11, 10, 0.78);
+      border: 1px solid rgba(244, 239, 234, 0.25);
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 50px;
+      backdrop-filter: blur(6px);
+      margin-bottom: 24px;
+    }
+
+    .hero-bottom-links {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .social-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .social-pill-btn.cream {
+      background-color: var(--cream);
+      color: var(--maroon);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .social-pill-btn.dark {
+      background-color: rgba(37, 11, 10, 0.88);
+      color: var(--cream);
+      border: 1.5px solid var(--cream);
+      backdrop-filter: blur(6px);
+    }
+
+    .social-pill-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    /* --- SLIDE 2: ABOUT ME SECTION --- */
+    .about-section {
+      background-color: var(--cream);
+      color: var(--text-dark);
+      padding: 115px 6% 96px;
+    }
+
+    .section-header-combo {
+      margin-bottom: 38px;
+    }
+
+    .heading-block {
+      font-size: clamp(2.3rem, 4.5vw, 3.5rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+      line-height: 0.95;
+      color: var(--maroon);
+    }
+
+    .heading-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.7rem, 4.8vw, 3.9rem);
+      color: var(--accent-red);
+      font-weight: 400;
+      margin-left: 6px;
+    }
+
+    .heading-sub {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 10px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 1.06rem;
+      line-height: 1.8;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+    }
+
+    .highlight-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill-item {
+      background-color: var(--maroon);
+      color: var(--cream);
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .portrait-frame {
+      width: 100%;
+      max-width: 390px;
+      min-height: 430px;
+      margin: 0 auto;
+      border-radius: 28px;
+      border: 4px solid var(--maroon);
+      overflow: hidden;
+      box-shadow: 16px 16px 0px var(--maroon);
+      background-color: #e8dfd7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .portrait-frame:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 22px 22px 0px var(--accent-red);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      z-index: 2;
+      position: relative;
+    }
+
+    .portrait-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--maroon);
+      font-size: 0.92rem;
+      font-weight: 600;
+      z-index: 1;
+    }
+
+    /* --- SLIDE 3: SKILLS & ONGOING PROJECT --- */
+    .skills-section {
+      background-color: var(--maroon);
+      color: var(--cream);
+      padding: 115px 6% 96px;
+    }
+
+    .skills-section .heading-block { color: var(--cream); }
+    .skills-section .heading-script { color: #e8b4b3; }
+    .skills-section .heading-sub { color: #d6c2c1; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .skill-card {
+      background-color: var(--cream);
+      color: var(--text-dark);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .skill-number {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .skill-card h3 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--maroon);
+      margin-bottom: 14px;
+      border-bottom: 2px solid #e5dcd5;
+      padding-bottom: 10px;
+    }
+
+    .skill-list {
+      list-style: none;
+    }
+
+    .skill-list li {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      line-height: 1.7;
+      margin-bottom: 10px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .skill-list li::before {
+      content: "•";
+      color: var(--accent-red);
+      font-weight: 800;
+      position: absolute;
+      left: 0;
+    }
+
+    .project-banner {
+      margin-top: 36px;
+      background-color: var(--cream-card);
+      color: var(--text-dark);
+      border-radius: 24px;
+      padding: 34px 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      border-left: 10px solid var(--accent-red);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+    }
+
+    .project-badge {
+      background-color: var(--maroon);
+      color: var(--cream);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .project-banner h3 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+
+    .project-banner p {
+      max-width: 600px;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background-color: var(--maroon-dark);
+      color: #cbb5b4;
+      text-align: center;
+      padding: 34px 6%;
+      border-top: 1px solid rgba(244, 239, 234, 0.12);
+      font-size: 0.9rem;
+    }
+
+    .footer-info { margin-bottom: 10px; }
+
+    .footer-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 700;
+      margin: 0 12px;
+    }
+
+    .footer-links a:hover {
+      color: #e8b4b3;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .hero-split {
+        grid-template-columns: 1fr;
+      }
+      .hero-right-panel {
+        min-height: 420px;
+      }
+      .collage-grid {
+        min-height: 460px;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .portrait-frame {
+        max-width: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="top-bar">
+    <a href="#home" class="brand-pill">Jeevitha S</a>
+
+    <div class="nav-right-group">
+      <nav class="nav-pill">
+        <a href="#home" class="nav-link active">Home</a>
+        <span class="nav-divider">|</span>
+        <a href="#about" class="nav-link">About</a>
+        <span class="nav-divider">|</span>
+        <a href="#skills" class="nav-link">Skills &amp; Project</a>
+      </nav>
+      <div class="year-badge">2025 – 2029</div>
+    </div>
+  </header>
+
+  <!-- SLIDE 1: SPLIT-SCREEN FRONT PAGE -->
+  <section id="home" class="hero-split">
+    <div class="hero-left-panel">
+      <div class="collage-grid">
+        <div class="photo-box box-1"><img src="card1.jpg" alt="Coding Workspace" onerror="this.style.display='none';"></div>
+        <div class="photo-box box-2"><img src="card2.jpg" alt="Laptop Project" onerror="this.style.display='none';"></div>
+        <div class="photo-box box-3"><img src="card3.jpg" alt="Team Collaboration" onerror="this.style.display='none';"></div>
+        <div class="photo-box box-4"><img src="card4.jpg" alt="Development Screen" onerror="this.style.display='none';"></div>
+        <div class="photo-box box-5"><img src="card5.jpg" alt="Creative Work" onerror="this.style.display='none';"></div>
+      </div>
+    </div>
+
+    <div class="hero-right-panel">
+      <span class="star star-1">★</span>
+      <span class="star star-2">★</span>
+      <span class="star star-3">★</span>
+      <span class="star star-4">★</span>
+      <span class="star star-5">★</span>
+      <span class="star star-6">★</span>
+      <span class="star star-7">★</span>
+    </div>
+
+    <div class="hero-center-overlay">
+      <h1 class="hero-script-title">Hello, I Am Jeevitha S!</h1>
+      <div class="hero-main-role">AI &amp; Data Science Student</div>
+      <div class="hero-college-line">
+        2nd Year B.Tech • St. Joseph’s Institute of Technology, Chennai
+      </div>
+    </div>
+
+    <div class="hero-bottom-links">
+      <a href="https://github.com/Jeevitha-210721" target="_blank" rel="noopener noreferrer" class="social-pill-btn cream">
+        GitHub Profile ↗
+      </a>
+      <a href="https://www.linkedin.com/in/jeevitha-s-719206380?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="social-pill-btn dark">
+        LinkedIn Profile ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: ABOUT ME SECTION -->
+  <section id="about" class="about-section">
+    <div class="section-header-combo">
+      <div class="heading-block">ABOUT ME</div>
+      <div>
+        <span class="heading-script">Who I Am</span>
+        <span class="heading-sub">(B.Tech AI &amp; Data Science • 2nd Year)</span>
+      </div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          An enthusiastic and curious individual pursuing a <strong>B.Tech in Artificial Intelligence and Data Science</strong> 
+          at <strong>St. Joseph’s Institute of Technology, Chennai</strong>. Has a strong interest in technology, creativity, 
+          and learning new things, with a passion for exploring ideas and turning them into practical solutions through 
+          projects and problem-solving.
+        </p>
+        <p>
+          Believes in the value of teamwork, open communication, and sharing different perspectives. Enjoys taking on 
+          new challenges, exploring emerging technologies, and continuously improving both technical and interpersonal 
+          skills while contributing ideas and working towards meaningful outcomes.
+        </p>
+
+        <div class="highlight-pills">
+          <span class="pill-item">Student Engagement</span>
+          <span class="pill-item">Collaborative Leadership</span>
+          <span class="pill-item">Community Building</span>
+          <span class="pill-item">Networking &amp; Communication</span>
+        </div>
+      </div>
+
+      <div class="portrait-frame">
+        <div class="portrait-fallback">
+          <span>Save your portrait photo inside <strong>C:\jeevitha-portfolio\</strong> as <strong>profile.jpg</strong></span>
+        </div>
+        <img src="profile.jpg" alt="Jeevitha S Portrait" onerror="this.style.display='none';" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: SKILLS & ONGOING PROJECT -->
+  <section id="skills" class="skills-section">
+    <div class="section-header-combo">
+      <div class="heading-block">SKILLS &amp; WORK</div>
+      <div>
+        <span class="heading-script">What I Build</span>
+        <span class="heading-sub">(Still Currently Learning)</span>
+      </div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="skill-number">01</span>
+        <h3>Frontend Development</h3>
+        <ul class="skill-list">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-number">02</span>
+        <h3>Backend &amp; Data</h3>
+        <ul class="skill-list">
+          <li>Python</li>
+          <li>FastAPI</li>
+          <li>SQL &amp; SQLite</li>
+          <li>Supabase</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-number">03</span>
+        <h3>Tools &amp; Deployment</h3>
+        <ul class="skill-list">
+          <li>GitHub</li>
+          <li>Cloudflare Workers</li>
+          <li>VS Code</li>
+          <li>Antigravity &amp; Cline</li>
+        </ul>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-number">04</span>
+        <h3>Leadership &amp; Core</h3>
+        <ul class="skill-list">
+          <li>Collaborative Leadership</li>
+          <li>Communication</li>
+          <li>Microsoft Word</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="project-banner">
+      <div>
+        <span class="project-badge">Ongoing Group Project</span>
+        <h3>CALIBRE</h3>
+        <p>
+          <strong>CALIBRE</strong> is a group project that we are currently doing together—building and deploying it
+          using HTML, CSS, JavaScript, Python, and FastAPI, managed on GitHub and deployed on Cloudflare Workers.
+        </p>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Jeevitha-210721" target="_blank" rel="noopener noreferrer" class="social-pill-btn" style="background-color: var(--maroon); color: var(--cream);">
+          GitHub Profile ↗
+        </a>
+        <a href="https://www.linkedin.com/in/jeevitha-s-719206380?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="social-pill-btn" style="border: 1.5px solid var(--maroon); color: var(--maroon);">
+          LinkedIn Profile ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-info">
+      <strong>Jeevitha S</strong> • B.Tech AI &amp; Data Science (2025 – 2029) • St. Joseph’s Institute of Technology, Chennai
+    </p>
+    <div class="footer-links">
+      <a href="https://github.com/Jeevitha-210721" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span>•</span>
+      <a href="https://www.linkedin.com/in/jeevitha-s-719206380?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach((section) => {
+        if (window.scrollY >= section.offsetTop - 180) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
