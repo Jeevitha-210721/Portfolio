@@ -7,7 +7,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=block">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=block" rel="stylesheet">
 
   <style>
     :root {
@@ -201,8 +202,8 @@
       transform: translate(-50%, -48%);
       z-index: 10;
       text-align: center;
-      width: 92%;
-      max-width: 960px;
+      width: 94%;
+      max-width: 1040px;
       pointer-events: none;
     }
 
@@ -230,14 +231,14 @@
     }
 
     .hero-script-title {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(3.4rem, 7vw, 6.2rem);
+      font-family: 'Great Vibes', 'Brush Script MT', cursive;
+      font-size: clamp(2.4rem, 5.6vw, 5.4rem);
       color: #ffffff;
       font-weight: 400;
-      line-height: 1.05;
-      word-spacing: 14px;
+      line-height: 1.08;
+      white-space: nowrap;
       text-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .hero-main-role {
@@ -356,7 +357,6 @@
       background: linear-gradient(90deg, #e8b4b3, var(--cream));
     }
 
-    /* Still / immediate appearance on slow phones or reduced motion */
     body.still-motion .hero-center-overlay > *,
     body.still-motion .reveal-item,
     body.still-motion .text-glide,
@@ -863,7 +863,6 @@
       document.body.classList.add('still-motion');
       revealItems.forEach((el) => el.classList.add('in-view'));
     } else if ('IntersectionObserver' in window) {
-      // Keep observing so scrolling/swiping up and down replays the motion cleanly
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
