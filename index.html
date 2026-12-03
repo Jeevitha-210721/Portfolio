@@ -226,20 +226,17 @@
       opacity: 0;
       transform: translate3d(0, 14px, 0);
       will-change: transform, opacity;
-      animation: wordSlowIntro 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .intro-word.w-1 { animation-delay: 0.08s; }
-    .intro-word.w-2 { animation-delay: 0.24s; margin-left: 16px; }
-    .intro-word.w-3 { animation-delay: 0.40s; margin-left: 22px; }
-    .intro-word.w-4 { animation-delay: 0.56s; margin-left: 16px; }
-    .intro-word.w-5 { animation-delay: 0.72s; margin-left: 12px; }
+    .intro-word.w-2 { margin-left: 16px; transition-delay: 0.14s; }
+    .intro-word.w-3 { margin-left: 22px; transition-delay: 0.28s; }
+    .intro-word.w-4 { margin-left: 16px; transition-delay: 0.42s; }
+    .intro-word.w-5 { margin-left: 12px; transition-delay: 0.56s; }
 
-    @keyframes wordSlowIntro {
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
+    body.hero-ready .intro-word {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
 
     .hero-main-role {
@@ -253,7 +250,12 @@
       opacity: 0;
       transform: translate3d(0, 14px, 0);
       will-change: transform, opacity;
-      animation: wordSlowIntro 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.86s forwards;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.7s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.7s;
+    }
+
+    body.hero-ready .hero-main-role {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
 
     .hero-college-line {
@@ -269,7 +271,12 @@
       opacity: 0;
       transform: translate3d(0, 14px, 0);
       will-change: transform, opacity;
-      animation: wordSlowIntro 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.02s forwards;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.84s, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.84s;
+    }
+
+    body.hero-ready .hero-college-line {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
     }
 
     .hero-bottom-links {
@@ -376,6 +383,7 @@
       opacity: 1 !important;
       transform: none !important;
       transition: none !important;
+      transition-delay: 0s !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -392,6 +400,7 @@
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
+        transition-delay: 0s !important;
       }
     }
 
@@ -875,24 +884,46 @@
     const isSlowPhone = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
 
     if (prefersReducedMotion || isSlowPhone) {
-      document.body.classList.add('still-motion');
+      document.body.classList.add('still-motion', 'hero-ready');
       revealItems.forEach((el) => el.classList.add('in-view'));
-    } else if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('in-view');
-            } else {
-              entry.target.classList.remove('in-view');
-            }
-          });
-        },
-        { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
-      );
-      revealItems.forEach((el) => observer.observe(el));
     } else {
-      revealItems.forEach((el) => el.classList.add('in-view'));
+      function startHeroIntro() {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            document.body.classList.add('hero-ready');
+          });
+        });
+      }
+
+      if (document.fonts && document.fonts.ready) {
+        Promise.race([
+          document.fonts.ready,
+          new Promise((resolve) => setTimeout(resolve, 600))
+        ]).then(startHeroIntro);
+      } else {
+        window.addEventListener('DOMContentLoaded', startHeroIntro, { once: true });
+      }
+
+      // Safety fallback in case font promise stalls on a slow connection
+      setTimeout(() => document.body.classList.add('hero-ready'), 900);
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+              } else {
+                entry.target.classList.remove('in-view');
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealItems.forEach((el) => observer.observe(el));
+      } else {
+        revealItems.forEach((el) => el.classList.add('in-view'));
+      }
     }
 
     window.addEventListener('scroll', () => {
