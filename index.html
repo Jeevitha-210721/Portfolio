@@ -7,8 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=block">
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -209,25 +208,6 @@
 
     .hero-center-overlay > * {
       pointer-events: auto;
-      opacity: 0;
-      transform: translate3d(0, 18px, 0);
-      will-change: transform, opacity;
-      animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    .hero-main-role {
-      animation-delay: 0.14s;
-    }
-
-    .hero-college-line {
-      animation-delay: 0.28s;
-    }
-
-    @keyframes heroRise {
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
     }
 
     .hero-script-title {
@@ -241,6 +221,27 @@
       margin-bottom: 8px;
     }
 
+    .intro-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      will-change: transform, opacity;
+      animation: wordSlowIntro 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .intro-word.w-1 { animation-delay: 0.08s; }
+    .intro-word.w-2 { animation-delay: 0.24s; margin-left: 16px; }
+    .intro-word.w-3 { animation-delay: 0.40s; margin-left: 22px; }
+    .intro-word.w-4 { animation-delay: 0.56s; margin-left: 16px; }
+    .intro-word.w-5 { animation-delay: 0.72s; margin-left: 12px; }
+
+    @keyframes wordSlowIntro {
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
     .hero-main-role {
       font-size: clamp(1.3rem, 2.8vw, 2.2rem);
       font-weight: 800;
@@ -249,6 +250,10 @@
       text-transform: uppercase;
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
       margin-bottom: 10px;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      will-change: transform, opacity;
+      animation: wordSlowIntro 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.86s forwards;
     }
 
     .hero-college-line {
@@ -261,6 +266,10 @@
       border-radius: 50px;
       backdrop-filter: blur(6px);
       margin-bottom: 24px;
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      will-change: transform, opacity;
+      animation: wordSlowIntro 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.02s forwards;
     }
 
     .hero-bottom-links {
@@ -357,7 +366,9 @@
       background: linear-gradient(90deg, #e8b4b3, var(--cream));
     }
 
-    body.still-motion .hero-center-overlay > *,
+    body.still-motion .intro-word,
+    body.still-motion .hero-main-role,
+    body.still-motion .hero-college-line,
     body.still-motion .reveal-item,
     body.still-motion .text-glide,
     body.still-motion .accent-bar {
@@ -371,7 +382,9 @@
       .star {
         animation: none;
       }
-      .hero-center-overlay > *,
+      .intro-word,
+      .hero-main-role,
+      .hero-college-line,
       .reveal-item,
       .text-glide,
       .accent-bar {
@@ -705,7 +718,9 @@
     </div>
 
     <div class="hero-center-overlay">
-      <h1 class="hero-script-title">Hello, I<span style="margin-left: 18px;">Am</span> Jeevitha S!</h1>
+      <h1 class="hero-script-title">
+        <span class="intro-word w-1">Hello,</span><span class="intro-word w-2">I</span><span class="intro-word w-3">Am</span><span class="intro-word w-4">Jeevitha</span><span class="intro-word w-5">S!</span>
+      </h1>
       <div class="hero-main-role">AI &amp; Data Science Student</div>
       <div class="hero-college-line">
         2nd Year B.Tech • St. Joseph’s Institute of Technology, Chennai
@@ -759,7 +774,7 @@
         <div class="portrait-fallback">
           <span>Save your portrait photo inside <strong>C:\jeevitha-portfolio\</strong> as <strong>profile.jpg</strong></span>
         </div>
-        <img src="profile.jpg" alt="Jeevitha S Portrait" onerror="this.style.display='none';" />
+        <img src="profile.jpg" alt="Jeevitha S Portrait" loading="lazy" onerror="this.style.display='none';" />
       </div>
     </div>
   </section>
